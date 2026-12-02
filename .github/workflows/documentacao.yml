@@ -1,0 +1,39 @@
+# Confere a entrega obrigatória do Projeto Integrador II: o PDF existe, abre, tem páginas e foi gerado
+# a partir da fonte editável (o Markdown não pode estar mais novo que o PDF no mesmo commit).
+name: Documentação
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    name: PDF obrigatório
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Instala o leitor de PDF
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: O PDF existe, abre e está legível
+        run: |
+          ARQUIVO=docs/plano-projeto-integrador-ii.pdf
+          test -f "$ARQUIVO" || { echo "Falta $ARQUIVO"; exit 1; }
+          pdfinfo "$ARQUIVO" | tee info.txt
+          PAGINAS=$(awk '/^Pages:/ {print $2}' info.txt)
+          test "$PAGINAS" -ge 5
+          pdftotext "$ARQUIVO" - | grep -q "Plano de execução e evidências"
+          echo "PDF ok: $PAGINAS páginas" >> "$GITHUB_STEP_SUMMARY"
+      - name: Fonte editável versionada e PDF atualizado junto
+        run: |
+          test -f docs/plano-projeto-integrador-ii.md
+          ULTIMO_MD=$(git log -1 --format=%ct -- docs/plano-projeto-integrador-ii.md)
+          ULTIMO_PDF=$(git log -1 --format=%ct -- docs/plano-projeto-integrador-ii.pdf)
+          if [ "$ULTIMO_MD" -gt "$ULTIMO_PDF" ]; then
+            echo "O Markdown mudou depois do PDF. Rode: cd docs && npm install && npm run pdf"; exit 1
+          fi
