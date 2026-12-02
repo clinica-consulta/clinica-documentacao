@@ -14,6 +14,8 @@
 
 </div>
 
+> **Projeto Integrador II (DevOps, Ciência de Dados e Computação em Nuvem):** plano e evidências em [`docs/plano-projeto-integrador-ii.pdf`](docs/plano-projeto-integrador-ii.pdf) (fonte editável: [`docs/plano-projeto-integrador-ii.md`](docs/plano-projeto-integrador-ii.md)) · roteiro de apresentação em [`docs/roteiro-apresentacao.md`](docs/roteiro-apresentacao.md).
+
 ---
 
 ## Sumário
