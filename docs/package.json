@@ -1,0 +1,7 @@
+{
+  "name": "clinica-documentacao-pdf",
+  "private": true,
+  "description": "Gera o PDF do plano do Projeto Integrador II a partir do Markdown",
+  "scripts": { "pdf": "node gerar-pdf.js" },
+  "devDependencies": { "marked": "^18.4.0" }
+}
