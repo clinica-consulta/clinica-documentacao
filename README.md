@@ -10,7 +10,7 @@
 ![Banco](https://img.shields.io/badge/Banco-MongoDB-47A248?logo=mongodb&logoColor=white)
 ![Pagamentos](https://img.shields.io/badge/Pagamentos-Stripe-635BFF?logo=stripe&logoColor=white)
 
-[Site](https://gestao-consultas.vercel.app) · [API](https://clinica-senai-api.onrender.com) · [Repositório da API](https://github.com/clinica-consulta/clinica-backend) · [Repositório da interface](https://github.com/clinica-consulta/clinica-frontend) · [Wiki](https://github.com/clinica-consulta/clinica-documentacao/wiki) · [Quadro do projeto](https://github.com/orgs/clinica-consulta/projects/3)
+[Site na AWS](http://13.216.203.5) · [Espelho na Vercel](https://gestao-consultas.vercel.app) · [API](https://clinica-senai-api.onrender.com) · [Repositório da API](https://github.com/clinica-consulta/clinica-backend) · [Repositório da interface](https://github.com/clinica-consulta/clinica-frontend) · [Wiki](https://github.com/clinica-consulta/clinica-documentacao/wiki) · [Quadro do projeto](https://github.com/orgs/clinica-consulta/projects/3)
 
 </div>
 
@@ -141,7 +141,7 @@ O desenvolvimento seguiu uma abordagem **iterativa e incremental**, com protóti
 | **Versionamento semântico** | Entregas identificadas por `MAIOR.MENOR.CORREÇÃO` e publicadas como releases nos repositórios da API e da interface. |
 | **Padrão de commits** | Mensagens no formato `tipo: descrição` (`feat`, `fix`, `docs`, `test`, `chore`), assinadas e verificadas no GitHub. |
 | **Testes e revisão** | Testes automatizados de integração na API; verificação de tipos, lint, build e revisão visual da interface em celular, tablet e computador antes de cada publicação. |
-| **Publicação contínua** | Cada release publicada na branch `main` é implantada automaticamente: a interface na Vercel e a API no Render. |
+| **Publicação contínua** | Cada release publicada na branch `main` é implantada automaticamente: a interface na AWS (EC2 da AWS Academy, com espelho na Vercel) e a API no Render. |
 
 ---
 
@@ -157,7 +157,7 @@ flowchart LR
         M[Médico]
         A[Administrador]
     end
-    subgraph Vercel["Vercel"]
+    subgraph AWS["AWS EC2 (AWS Academy)"]
         F[Interface web<br/>React + TanStack Start]
     end
     subgraph Render["Render"]
@@ -246,7 +246,7 @@ flowchart LR
 | RNF05 | **Acessibilidade:** semântica e atributos ARIA, navegação por teclado, bom contraste e respeito à opção "reduzir movimento", tendo como referência as WCAG 2.1. |
 | RNF06 | **Responsividade:** uso completo em celular, tablet e computador, sem conteúdo cortado ou fora da tela. |
 | RNF07 | **Interoperabilidade:** comunicação em JSON sobre HTTPS, no estilo REST. |
-| RNF08 | **Disponibilidade:** interface na Vercel, API no Render e banco gerenciado no MongoDB Atlas. |
+| RNF08 | **Disponibilidade:** interface na AWS EC2 (com espelho na Vercel), API no Render e banco gerenciado no MongoDB Atlas. |
 | RNF09 | **Manutenibilidade:** API em camadas (rotas, controladores, serviços e modelos) e interface com rotas por arquivo e componentes reutilizáveis. |
 | RNF10 | **Qualidade:** testes automatizados de integração na API e verificação de tipos, lint e build na interface. |
 | RNF11 | **Rastreabilidade:** alterações de consultas registradas com data e descrição; commits assinados e verificados. |
@@ -424,7 +424,7 @@ A cobrança é criada quando a consulta de um paciente **Particular** é registr
 
 | Camada | Tecnologias | Hospedagem |
 |---|---|---|
-| **Interface web** | React, TanStack Start e TanStack Router, TypeScript, Vite, Tailwind CSS, componentes acessíveis, GSAP (animação ao rolar), Stripe.js | Vercel |
+| **Interface web** | React, TanStack Start e TanStack Router, TypeScript, Vite, Tailwind CSS, componentes acessíveis, GSAP (animação ao rolar), Stripe.js | AWS EC2 (Docker) · espelho na Vercel |
 | **API** | Node.js, Express, Mongoose, JWT, bcrypt, Stripe, Nodemailer e API do Brevo | Render |
 | **Banco de dados** | MongoDB | MongoDB Atlas |
 | **Serviços externos** | Stripe (pagamentos), Brevo ou SMTP (e-mail) | Nuvem dos provedores |
@@ -485,7 +485,7 @@ erDiagram
 
 **Testes.** A API possui testes de integração (`node:test` e Supertest) que executam a aplicação completa sobre um banco de dados separado, com Stripe e e-mail simulados. Eles cobrem autenticação, agenda, elegibilidade e carteirinha, ciclo da consulta, confirmação, lista de espera, pagamentos, aviso antes da consulta, exclusão e dados iniciais. A interface é verificada com checagem de tipos, lint e build, além de revisão em celular, tablet e computador.
 
-**Implantação.** Cada release na branch `main` publica automaticamente a interface na Vercel e a API no Render, que executa a preparação do banco (`npm run setup`) a cada inicialização sem apagar dados. Os pull requests da interface geram uma prévia na Vercel antes de entrar.
+**Implantação.** Cada release na branch `main` publica automaticamente a interface na AWS EC2 (e no espelho da Vercel) e a API no Render, que executa a preparação do banco (`npm run setup`) a cada inicialização sem apagar dados. Os pull requests da interface geram uma prévia na Vercel antes de entrar.
 
 ---
 
@@ -635,6 +635,6 @@ gitGraph
 
 <div align="center">
 
-Projeto Integrador · SENAI · [Site](https://gestao-consultas.vercel.app) · [API](https://github.com/clinica-consulta/clinica-backend) · [Interface](https://github.com/clinica-consulta/clinica-frontend)
+Projeto Integrador · SENAI · [Site](http://13.216.203.5) · [API](https://github.com/clinica-consulta/clinica-backend) · [Interface](https://github.com/clinica-consulta/clinica-frontend)
 
 </div>

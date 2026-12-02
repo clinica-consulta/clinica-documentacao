@@ -18,7 +18,7 @@ subtitle: "Gestão de Consultas: monitoramento e análise das faltas em consulta
 | **Versão entregue** | API v1.16.0 · Interface v1.12.0 |
 | **Data** | dezembro de 2026 |
 | **Repositórios** | [clinica-backend](https://github.com/clinica-consulta/clinica-backend) (API, dados, pipeline) · [clinica-frontend](https://github.com/clinica-consulta/clinica-frontend) (site) · [clinica-documentacao](https://github.com/clinica-consulta/clinica-documentacao) (este documento) |
-| **Acesso** | Site: <https://gestao-consultas.vercel.app> · API: <https://clinica-senai-api.onrender.com/api/health> |
+| **Acesso** | Site na AWS: <http://13.216.203.5> (espelho: <https://gestao-consultas.vercel.app>) · API: <https://clinica-senai-api.onrender.com/api/health> |
 | **Fonte editável** | `docs/plano-projeto-integrador-ii.md` (este PDF é gerado a partir dela por `docs/gerar-pdf.js`) |
 
 </div>
@@ -56,7 +56,7 @@ flowchart TB
     I --> T["Tratamento e<br/>armazenamento<br/>validação · limpeza<br/>MongoDB Atlas"]
     T --> A["Análise e indicadores<br/>GET /api/indicadores<br/>Python: estatística e modelo"]
     A --> S["API e aplicação<br/>Painel Indicadores e dados"]
-    S --> N["Nuvem<br/>Render · Atlas · Vercel<br/>imagem no GHCR"]
+    S --> N["Nuvem<br/>AWS EC2 · Render · Atlas<br/>imagem no GHCR"]
     N --> L["Logs e feedback<br/>logs JSON · health · métricas<br/>monitoramento · alertas"]
     L -. melhoria contínua .-> F
 ```
@@ -204,8 +204,8 @@ flowchart TB
         ADM[Administrador / Recepção]
         PAC[Paciente]
     end
-    subgraph Vercel
-        WEB[Site React · TanStack Start<br/>página Indicadores e dados]
+    subgraph AWS[AWS Academy · EC2 us-east-1]
+        WEB[Site React · TanStack Start em Docker<br/>página Indicadores e dados<br/>Elastic IP 13.216.203.5]
     end
     subgraph Render
         API[API Node.js · Express<br/>/api/indicadores · /api/dados<br/>/api/health · /api/metricas]
@@ -226,6 +226,7 @@ flowchart TB
     GA -->|build e smoke test| GHCR
     GA -->|confere commit no ar| API
     GA -. push na main .-> Render
+    WEB -. a cada 5 min: git fetch + docker build .-> GitHub
 ```
 
 ### 3.5 Variáveis de ambiente e dependências
@@ -333,11 +334,11 @@ no commit `fix: setup não quebra em banco novo` antes de chegar à produção.
 |---|---|---|
 | API | Render (Web Service) | `render.yaml` (infraestrutura como código): `npm ci`, `healthCheckPath: /api/health`, variáveis |
 | Banco | MongoDB Atlas M0 | usuário dedicado e lista de IPs |
-| Site | Vercel | build do front-end a cada push |
+| Site | **AWS EC2** (AWS Academy, us-east-1, t3.small, Amazon Linux 2023) | container Docker na porta 80, Elastic IP `13.216.203.5`, grupo de segurança só com HTTP público e SSH pelo EC2 Instance Connect; o script `deploy/aws/user-data.sh` atualiza o site a cada commit na `main`. Espelho na Vercel |
 | Imagens | GitHub Container Registry | publicadas pelo pipeline |
 
 Iniciar, testar e desligar o ambiente: [docs/operacao.md §2](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/operacao.md#2-iniciar-testar-e-desligar).
-Justificativa e alternativas (AWS, VM própria): [decisão 004](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/decisoes/004-nuvem-paas-render-atlas-vercel.md).
+Passo a passo da AWS: [clinica-frontend/docs/deploy-aws.md](https://github.com/clinica-consulta/clinica-frontend/blob/main/docs/deploy-aws.md). Justificativa e alternativas: [decisão 004](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/decisoes/004-nuvem-paas-render-atlas-vercel.md).
 
 ### 5.4 Versão identificável e retorno à versão anterior
 
@@ -354,6 +355,7 @@ GET https://clinica-senai-api.onrender.com/api/health
 | Deploy novo com problema | Render → *Events* → **Rollback** para o deploy anterior (~1 min) |
 | Correção de código | `git revert` em `hotfix/` → pipeline → deploy |
 | Provedor indisponível | `docker run ghcr.io/clinica-consulta/clinica-backend:1.15.0` em outro host |
+| Site na AWS com problema | na EC2: `REF=v1.12.0` em `/etc/site.env` e `sudo systemctl start atualizar-site` (monta e sobe a versão anterior) |
 | Importação errada | remover o lote (`lote: <id>`) e reimportar o CSV corrigido |
 
 ---
@@ -477,7 +479,7 @@ Procedimento de diagnóstico passo a passo: [docs/operacao.md §5](https://githu
 |---|---|---|
 | **Problema, valor e requisitos (20%)** | problema, usuário, valor, escopo, critérios de aceite | §2 e §3.6 deste documento · issues [#95–#102](https://github.com/clinica-consulta/clinica-backend/issues?q=PI2) |
 | **Dados e indicadores (20%)** | origem, qualidade, tratamento, ≥ 2 indicadores, interpretação | §3.1–3.3 e §6 · [docs/dados.md](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/dados.md) · [`data/sample/`](https://github.com/clinica-consulta/clinica-backend/tree/main/data/sample) · [relatório Python](https://github.com/clinica-consulta/clinica-backend/blob/main/analise/resultados/relatorio.md) |
-| **Aplicação e nuvem (20%)** | serviço funcionando, armazenamento, configuração, implantação acessível | <https://gestao-consultas.vercel.app> · [`/api/health`](https://clinica-senai-api.onrender.com/api/health) · [`render.yaml`](https://github.com/clinica-consulta/clinica-backend/blob/main/render.yaml) · §5.3 |
+| **Aplicação e nuvem (20%)** | serviço funcionando, armazenamento, configuração, implantação acessível | <http://13.216.203.5> (AWS EC2) · [`/api/health`](https://clinica-senai-api.onrender.com/api/health) · [`render.yaml`](https://github.com/clinica-consulta/clinica-backend/blob/main/render.yaml) · §5.3 |
 | **DevOps e qualidade (25%)** | Git, pipeline, testes, análise, artefato, versão, recuperação | [workflows](https://github.com/clinica-consulta/clinica-backend/tree/main/.github/workflows) · [execuções](https://github.com/clinica-consulta/clinica-backend/actions) · [imagem](https://github.com/clinica-consulta/clinica-backend/pkgs/container/clinica-backend) · [release v1.16.0](https://github.com/clinica-consulta/clinica-backend/releases/tag/v1.16.0) · [operacao.md §6](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/operacao.md#6-recuperação-voltar-para-a-versão-anterior) |
 | **Documentação e demonstração (10%)** | README, PDF, evidências, demonstração reproduzível | este PDF (`docs/plano-projeto-integrador-ii.pdf` nos repositórios de documentação e da API) · [README da API](https://github.com/clinica-consulta/clinica-backend#readme) · §13 |
 | **Automação industrial (bônus 10%)** | integração segura e valor adicional | §7 · [decisão 008](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/decisoes/008-automacao-telemetria.md) |
@@ -522,13 +524,14 @@ Procedimento de diagnóstico passo a passo: [docs/operacao.md §5](https://githu
 | Risco | Probabilidade | Impacto | Mitigação |
 |---|---|---|---|
 | Hibernação do Render na hora da apresentação | alta | médio | abrir `/api/health` 2 min antes; plano B: `docker compose up` local |
+| Sessão do AWS Academy encerrada (EC2 parada) | alta | alto | clicar em *Start Lab* antes de apresentar; o container sobe sozinho e o Elastic IP mantém o endereço; espelho na Vercel |
 | Arquivo novo com formato inesperado | média | médio | rejeição com motivo; cabeçalho validado; limite de 10% no pipeline |
 | Vazamento de segredo | baixa | alto | gitleaks, segredos só no Render, `.env` ignorado |
 | Dependência vulnerável | média | alto | `npm audit` bloqueante, Dependabot, CodeQL |
 | Deploy quebrado | baixa | alto | smoke test da imagem, health check do Render, rollback |
 | Interpretação causal indevida do modelo | média | médio | limitações explícitas; uso só para priorizar contato |
 
-**Custo mensal:** R$ 0 (Render Free, Atlas M0, Vercel Hobby, GitHub Actions e GHCR em repositório público). Para produção real:
+**Custo mensal:** R$ 0 para a equipe (créditos do AWS Academy: a t3.small consome cerca de US$ 0,02 por hora ligada, de um orçamento de US$ 50; Render Free, Atlas M0, GitHub Actions e GHCR). Para produção real:
 Render Starter (~US$ 7/mês) para não hibernar e Atlas M10 para backups contínuos.
 
 ---

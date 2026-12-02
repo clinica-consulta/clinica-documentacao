@@ -18,6 +18,8 @@ pipeline e decisões.
 | Painel | site → entrar como administrador → menu **Indicadores e dados** (`/administrador/indicadores`) |
 | Pipeline | [Actions da API](https://github.com/clinica-consulta/clinica-backend/actions) · [Actions do site](https://github.com/clinica-consulta/clinica-frontend/actions) |
 | Imagem Docker | [GHCR](https://github.com/clinica-consulta/clinica-backend/pkgs/container/clinica-backend) |
+| **Site na AWS (EC2)** | <http://13.216.203.5> · console: AWS Academy → Learner Lab → *AWS* → EC2 → instância `gestao-consultas-site` |
+| Como o site foi para a AWS | [clinica-frontend/docs/deploy-aws.md](https://github.com/clinica-consulta/clinica-frontend/blob/main/docs/deploy-aws.md) · [`deploy/aws/user-data.sh`](https://github.com/clinica-consulta/clinica-frontend/blob/main/deploy/aws/user-data.sh) |
 | Versão no ar | <https://clinica-senai-api.onrender.com/api/health> |
 | Operação, logs e recuperação | [docs/operacao.md](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/operacao.md) |
 | Decisões (ADR) | [docs/decisoes](https://github.com/clinica-consulta/clinica-backend/tree/main/docs/decisoes) |
@@ -32,12 +34,13 @@ pipeline e decisões.
 3. **Importar os dados na produção**: entrar como administrador → **Indicadores e dados** → importar os dois CSV de `data/sample/`
    (ou `MONGODB_URI=<atlas> npm run dados:importar` na pasta da API).
 4. (Recomendado) **Proteger a `main`**: *Settings → Branches → Add rule* → `main` → *Require status checks to pass* → marcar os jobs do CI/CD.
-5. Deixar o simulador de sensores enviando para a produção durante a apresentação (bônus):
+5. Deixar o simulador de sensores enviando para a produção durante a apresentação (bônus). O `DISPOSITIVO_TOKEN` já está no Render (*Environment*, botão do olho para ver):
    `API_URL=https://clinica-senai-api.onrender.com DISPOSITIVO_TOKEN=<valor do Render> npm run sensores:simular`.
 
 ## No dia, 10 minutos antes
 
-- Abrir <https://clinica-senai-api.onrender.com/api/health> (acorda o Render, que dorme no plano grátis) e o site.
+- **AWS Academy → Learner Lab → *Start Lab*** e esperar a bolinha verde: a EC2 só fica ligada durante a sessão (4 h). O site volta sozinho em 1 a 2 minutos em <http://13.216.203.5>.
+- Abrir <https://clinica-senai-api.onrender.com/api/health> (acorda o Render, que dorme no plano grátis) e o site na AWS.
 - Abas abertas: PDF · README da API · painel Indicadores e dados · Actions · `/api/health` · relatório Python.
 - **Plano B sem internet:** na pasta da API, `docker compose up -d --build` e `docker compose --profile dados run --rm importador`;
   tudo funciona em `http://localhost:3000` (site com `VITE_API_URL=http://localhost:3000/api`).
@@ -77,8 +80,9 @@ Mostrar a tabela de usuários × perguntas × decisões e o fluxo da §1.
 ### 5. Nuvem — 2 min
 
 - `/api/health`: `versao`, `commit`, `ambiente: render`, banco conectado.
-- `render.yaml` (infraestrutura como código), variáveis no painel (nenhum segredo no código), Atlas, Vercel.
-- Por que PaaS e não AWS: custo zero e sem servidor para manter ([ADR 004](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/decisoes/004-nuvem-paas-render-atlas-vercel.md)).
+- **Site na AWS:** abrir o console da AWS Academy → EC2 → instância `gestao-consultas-site` (t3.small, Amazon Linux 2023), o **Elastic IP** `13.216.203.5` e o **grupo de segurança** (só HTTP público; SSH apenas pelo EC2 Instance Connect).
+- Mostrar o *User data* (`deploy/aws/user-data.sh`): instala Docker, monta a imagem a partir do GitHub e confere a `main` a cada 5 minutos → **o merge chega sozinho à AWS**. Rollback: `REF=v1.12.0` em `/etc/site.env`.
+- API no Render com `render.yaml` (infraestrutura como código), banco no MongoDB Atlas, variáveis só no painel (nenhum segredo no código).
 
 ### 6. DevOps ao vivo: uma alteração passando pelo fluxo — 4 min
 
@@ -118,4 +122,5 @@ Tabela **critérios de aceite planejado × obtido** (todos atendidos) e próximo
 | Onde estão as senhas? | Só no painel do Render. O gitleaks verifica o histórico a cada push. |
 | Por que MongoDB e não SQL? | A plataforma já usava o Atlas; o volume é pequeno; uma conexão e um backup ([ADR 002](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/decisoes/002-armazenamento-mongodb.md)). |
 | O modelo pode discriminar paciente? | Ele só ordena quem a recepção liga primeiro; não bloqueia nem cobra ninguém. |
+| Por que o site está em HTTP? | Sem domínio próprio não há certificado HTTPS no IP da EC2; a API e o login trafegam em HTTPS no Render. Com domínio, bastaria um certificado (ACM + Load Balancer ou Caddy na própria EC2). |
 | Por que HTTP e não MQTT nos sensores? | O Render grátis dorme e perderia mensagens de um broker; o contrato é o mesmo, dá para pôr um gateway MQTT depois. |
