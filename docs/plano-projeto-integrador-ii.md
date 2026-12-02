@@ -267,7 +267,7 @@ Análise: pandas, numpy, scipy, scikit-learn, matplotlib (`analise/requirements.
 | Configuração separada do código | variáveis de ambiente; `.env` no `.gitignore`; `.env.example` | [`.env.example`](https://github.com/clinica-consulta/clinica-backend/blob/main/.env.example) |
 | Validação de entrada | 15 regras no CSV; validação da telemetria; filtros da API | `src/dados/validacao.js` |
 | Tratamento de erros | erros de negócio com mensagem clara; erro inesperado vai para o log com `requestId` e volta como `codigoErro` | `src/middlewares/erros.js` |
-| Testes do fluxo crítico | **102 testes**: 29 unitários (regras de dados e indicadores) e 73 de integração (API completa com MongoDB, incluindo o fluxo CSV → banco → indicadores) · cobertura de linhas **92%** | `tests/` · artefato `resultado-testes` |
+| Testes do fluxo crítico | **103 testes**: 29 unitários (regras de dados e indicadores) e 74 de integração (API completa com MongoDB, incluindo o fluxo CSV → banco → indicadores) · cobertura de linhas **92%** | `tests/` · artefato `resultado-testes` |
 | Instalar, executar e verificar | README + `docs/operacao.md` (local, Docker e nuvem) | [README](https://github.com/clinica-consulta/clinica-backend#readme) |
 
 ```text
@@ -309,7 +309,7 @@ flowchart LR
 | ESLint (análise estática) | sim | job *Lint e dependências* |
 | `npm audit --omit=dev --audit-level=high` | sim | idem |
 | gitleaks (segredos em todo o histórico) | sim | job *Detecção de segredos* |
-| 102 testes + cobertura | sim | job *Testes e cobertura* |
+| 103 testes + cobertura | sim | job *Testes e cobertura* |
 | Esquema e qualidade dos CSV (rejeição ≤ 10%) | sim | job *Qualidade dos dados e análise* |
 | Conferência Python × API dos indicadores | sim | idem |
 | Build da imagem e smoke test do `/api/health` | sim | job *Imagem Docker e smoke test* |
