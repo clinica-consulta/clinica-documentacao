@@ -1,126 +1,146 @@
-# Roteiro de apresentação — Projeto Integrador II
+# Apresentação do Projeto Integrador II — Gestão de Consultas
 
-Apresentação de ~20 minutos que percorre o fluxo exigido pelo guia (fonte de dados → ingestão → tratamento e armazenamento →
-indicadores → API/aplicação → nuvem → logs e feedback) e termina comparando o resultado com os critérios de aceite.
-Cada integrante deve conseguir explicar qualquer parte: o professor avisa que pode perguntar individualmente sobre dados, nuvem,
-pipeline e decisões.
+**DevOps, Ciência de Dados e Computação em Nuvem**
+
+A Gestão de Consultas passou a monitorar e analisar o **comparecimento às consultas** de uma clínica. O histórico de atendimentos,
+que estava dividido entre o sistema antigo e uma planilha da recepção, é importado, validado e guardado na nuvem; a partir dele a
+plataforma calcula indicadores de faltas, explica o que os números significam e alerta a equipe quando algo sai do esperado.
+Todo o caminho, do código à produção, passa por um pipeline automatizado com testes, verificações de segurança e versão identificável.
+
+O fluxo completo é: **fonte de dados → ingestão → tratamento e armazenamento → indicadores → API e painel → nuvem → logs e feedback**.
 
 ## Onde está cada coisa
 
-| O que mostrar | Onde |
+| Item | Onde está |
 |---|---|
-| **PDF obrigatório** | `docs/plano-projeto-integrador-ii.pdf` neste repositório **e** no repositório da API ([clinica-backend/docs](https://github.com/clinica-consulta/clinica-backend/tree/main/docs)) |
-| Fonte editável do PDF | `docs/plano-projeto-integrador-ii.md` · gerar de novo: `cd docs && npm install && npm run pdf` |
-| Resumo para o avaliador (tabela "onde ver") | topo do [README da API](https://github.com/clinica-consulta/clinica-backend#readme) |
+| **Plano de execução e evidências (PDF obrigatório)** | [`docs/plano-projeto-integrador-ii.pdf`](plano-projeto-integrador-ii.pdf) neste repositório e em [clinica-backend/docs](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/plano-projeto-integrador-ii.pdf) |
+| Fonte editável do PDF | [`docs/plano-projeto-integrador-ii.md`](plano-projeto-integrador-ii.md), gerada em PDF por [`docs/gerar-pdf.js`](gerar-pdf.js) |
+| Resumo das evidências para avaliação | topo do [README da API](https://github.com/clinica-consulta/clinica-backend#readme) |
+| **Site na AWS (EC2 da AWS Academy)** | <http://13.216.203.5> · espelho em <https://gestao-consultas.vercel.app> |
+| Painel de indicadores | site → administrador → **Indicadores e dados** (`/administrador/indicadores`) |
+| **API em produção** | <https://clinica-senai-api.onrender.com/api/health> (versão, commit e banco conectado) |
 | Dados de entrada | [clinica-backend/data/sample](https://github.com/clinica-consulta/clinica-backend/tree/main/data/sample) |
-| Regras de validação e indicadores | [clinica-backend/src/dados](https://github.com/clinica-consulta/clinica-backend/tree/main/src/dados) · [docs/dados.md](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/dados.md) |
-| Análise em Python e gráficos | [clinica-backend/analise](https://github.com/clinica-consulta/clinica-backend/tree/main/analise) · [relatório](https://github.com/clinica-consulta/clinica-backend/blob/main/analise/resultados/relatorio.md) |
-| Painel | site → entrar como administrador → menu **Indicadores e dados** (`/administrador/indicadores`) |
-| Pipeline | [Actions da API](https://github.com/clinica-consulta/clinica-backend/actions) · [Actions do site](https://github.com/clinica-consulta/clinica-frontend/actions) |
-| Imagem Docker | [GHCR](https://github.com/clinica-consulta/clinica-backend/pkgs/container/clinica-backend) |
-| **Site na AWS (EC2)** | <http://13.216.203.5> · console: AWS Academy → Learner Lab → *AWS* → EC2 → instância `gestao-consultas-site` |
-| Como o site foi para a AWS | [clinica-frontend/docs/deploy-aws.md](https://github.com/clinica-consulta/clinica-frontend/blob/main/docs/deploy-aws.md) · [`deploy/aws/user-data.sh`](https://github.com/clinica-consulta/clinica-frontend/blob/main/deploy/aws/user-data.sh) |
-| Versão no ar | <https://clinica-senai-api.onrender.com/api/health> |
+| Regras de validação e cálculo dos indicadores | [clinica-backend/src/dados](https://github.com/clinica-consulta/clinica-backend/tree/main/src/dados) · [docs/dados.md](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/dados.md) |
+| Análise em Python | [clinica-backend/analise](https://github.com/clinica-consulta/clinica-backend/tree/main/analise) · [relatório com gráficos](https://github.com/clinica-consulta/clinica-backend/blob/main/analise/resultados/relatorio.md) |
+| **Pipeline (código)** | API: [`.github/workflows`](https://github.com/clinica-consulta/clinica-backend/tree/main/.github/workflows) · Site: [`.github/workflows`](https://github.com/clinica-consulta/clinica-frontend/tree/main/.github/workflows) · Documentação: [`.github/workflows`](https://github.com/clinica-consulta/clinica-documentacao/tree/main/.github/workflows) |
+| Pipeline (execuções) | [Actions da API](https://github.com/clinica-consulta/clinica-backend/actions) · [Actions do site](https://github.com/clinica-consulta/clinica-frontend/actions) · [Actions da documentação](https://github.com/clinica-consulta/clinica-documentacao/actions) |
+| Versões publicadas | [API v1.16.0](https://github.com/clinica-consulta/clinica-backend/releases/tag/v1.16.0) · [Site v1.12.1](https://github.com/clinica-consulta/clinica-frontend/releases/tag/v1.12.1) |
+| Imagem Docker | [GHCR clinica-backend](https://github.com/clinica-consulta/clinica-backend/pkgs/container/clinica-backend) |
+| Publicação na AWS | [clinica-frontend/docs/deploy-aws.md](https://github.com/clinica-consulta/clinica-frontend/blob/main/docs/deploy-aws.md) · [`deploy/aws/user-data.sh`](https://github.com/clinica-consulta/clinica-frontend/blob/main/deploy/aws/user-data.sh) |
 | Operação, logs e recuperação | [docs/operacao.md](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/operacao.md) |
-| Decisões (ADR) | [docs/decisoes](https://github.com/clinica-consulta/clinica-backend/tree/main/docs/decisoes) |
+| Decisões técnicas (ADR) | [docs/decisoes](https://github.com/clinica-consulta/clinica-backend/tree/main/docs/decisoes) |
+| Planejamento (épico e issues) | [#95 — Projeto Integrador II](https://github.com/clinica-consulta/clinica-backend/issues/95) e issues #96 a #102 · [quadro do projeto](https://github.com/orgs/clinica-consulta/projects/3) |
 
-## Antes do dia (uma vez)
+## 1. Problema e valor
 
-1. **Fazer o merge dos PRs** do Projeto Integrador II na `develop` (API, site e documentação), depois a release pelo Git Flow:
-   `release/1.16.0` na API (`npm version 1.16.0 --no-git-tag-version`) e `release/1.12.0` no site → PR para a `main` → merge →
-   tag `v1.16.0` / `v1.12.0` → merge de volta na `develop`. A tag dispara o workflow **Release** (imagem `:1.16.0` + release no GitHub).
-2. Conferir no Render que a variável `DISPOSITIVO_TOKEN` existe (o `render.yaml` gera; se o serviço não é Blueprint, crie à mão em *Environment*)
-   e, se quiser o health check novo no painel, *Settings → Health Check Path* = `/api/health`.
-3. **Importar os dados na produção**: entrar como administrador → **Indicadores e dados** → importar os dois CSV de `data/sample/`
-   (ou `MONGODB_URI=<atlas> npm run dados:importar` na pasta da API).
-4. (Recomendado) **Proteger a `main`**: *Settings → Branches → Add rule* → `main` → *Require status checks to pass* → marcar os jobs do CI/CD.
-5. Deixar o simulador de sensores enviando para a produção durante a apresentação (bônus). O `DISPOSITIVO_TOKEN` já está no Render (*Environment*, botão do olho para ver):
-   `API_URL=https://clinica-senai-api.onrender.com DISPOSITIVO_TOKEN=<valor do Render> npm run sensores:simular`.
+Faltas sem aviso deixam o médico parado, tiram a vaga de outro paciente e, nas consultas particulares, representam receita perdida.
+A **administração da clínica** precisa saber quanto se falta, onde, por quê e quanto isso custa; a **recepção** precisa saber para quem
+ligar antes da consulta; a **equipe técnica** precisa confiar nos dados e saber se o serviço está no ar.
 
-## No dia, 10 minutos antes
+O escopo, os critérios de aceite e o backlog estão no PDF (§2 e §3.6) e no [épico #95](https://github.com/clinica-consulta/clinica-backend/issues/95).
 
-- **AWS Academy → Learner Lab → *Start Lab*** e esperar a bolinha verde: a EC2 só fica ligada durante a sessão (4 h). O site volta sozinho em 1 a 2 minutos em <http://13.216.203.5>.
-- Abrir <https://clinica-senai-api.onrender.com/api/health> (acorda o Render, que dorme no plano grátis) e o site na AWS.
-- Abas abertas: PDF · README da API · painel Indicadores e dados · Actions · `/api/health` · relatório Python.
-- **Plano B sem internet:** na pasta da API, `docker compose up -d --build` e `docker compose --profile dados run --rm importador`;
-  tudo funciona em `http://localhost:3000` (site com `VITE_API_URL=http://localhost:3000/api`).
+## 2. Dados: origem, qualidade e tratamento
 
-## Roteiro (≈ 20 min)
+- **Duas fontes** em formatos diferentes: o sistema legado (CSV com vírgula e datas `AAAA-MM-DD`) e a planilha da recepção
+  (separador `;`, datas `DD/MM/AAAA`, valores `R$ 260,00`), em [`data/sample`](https://github.com/clinica-consulta/clinica-backend/tree/main/data/sample).
+  São dados **sintéticos e anonimizados**, gerados com semente fixa, por se tratar de dados de saúde (LGPD).
+- **Ingestão** pelo painel ou por `npm run dados:importar`: 15 regras de validação, padronização de datas, valores e nomes, e
+  **rejeição com linha e motivo** do que é ambíguo, sem correções por suposição. Reimportar o mesmo arquivo é recusado.
+- **Resultado:** 2.855 linhas lidas, 2.779 aceitas e 76 rejeitadas (2,7%), com cada lote auditável no painel.
+- **Armazenamento** no MongoDB Atlas, com coleções de histórico, lotes de importação e telemetria.
 
-### 1. Problema e valor — 2 min · PDF §2
+Detalhes em [docs/dados.md](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/dados.md) e no PDF (§3).
 
-> "A clínica perde dinheiro e horário de médico com faltas. O histórico estava em dois lugares: o sistema antigo e uma planilha da recepção.
-> Nosso usuário é a administração da clínica, que precisa saber **quanto se falta, onde, por quê e quanto isso custa**, e a recepção,
-> que precisa saber **para quem ligar**."
+## 3. Indicadores
 
-Mostrar a tabela de usuários × perguntas × decisões e o fluxo da §1.
+Calculados pela API (`GET /api/indicadores`), exibidos no painel **Indicadores e dados** com filtros de período, especialidade e fonte:
 
-### 2. Dados: origem, qualidade e tratamento — 3 min
+| Indicador | Fórmula | Resultado |
+|---|---|---|
+| Taxa de absenteísmo | faltas ÷ (realizadas + faltas) | **13,0%** (meta: até 15%) |
+| Taxa de cancelamento | canceladas ÷ total | **7,7%** |
+| Antecedência média | média(data da consulta − data do agendamento) | **9,2 dias** |
+| Efeito da confirmação | faltas sem confirmar − faltas confirmando | **17,2 p.p.** |
+| Receita perdida com faltas | soma das consultas particulares com falta | **R$ 27.660** |
 
-1. Abrir `data/sample/historico-planilha-recepcao.csv` no GitHub: separador `;`, datas `DD/MM/AAAA`, `R$ 260,00`.
-2. Explicar: **sintético e anonimizado** (LGPD), gerado com semente fixa → reproduzível.
-3. No painel, **importar** um CSV (ou mostrar o lote já importado) → abrir o lote → **rejeições com linha e motivo**
-   (ex.: `DATA_INVALIDA` para 30/02, `DUPLICADO_NO_ARQUIVO`).
-4. Frase-chave: *"O que é ambíguo nós rejeitamos com motivo; não corrigimos no chute. A taxa de rejeição foi 2,7% e o pipeline
-   bloqueia se passar de 10%."*
+**Alerta automático:** Psiquiatria com 21,1% de faltas, acima do limite de 20%.
+Com o filtro "Todas" as fontes, o painel soma também as consultas cadastradas na própria plataforma, por isso os valores mudam levemente.
 
-### 3. Indicadores — 3 min · painel Indicadores e dados
+## 4. Ciência de dados
 
-- Mostrar os 5 cartões com **fórmula e interpretação**. Filtrar por **Cardiologia** e por um mês → os números mudam.
-- Alerta: **Psiquiatria 21,1%** acima do limite de 20%.
-- *"Absenteísmo = faltas ÷ (realizadas + faltas). Cancelamento não entra porque libera a vaga."*
+- Quanto maior a antecedência, maior a falta: **7,4%** com até 2 dias e **24%** com 15 dias ou mais.
+- Quem confirma a presença falta **6,6%**; quem não confirma, **23,8%**. As duas diferenças são estatisticamente significativas (qui-quadrado, p < 0,001).
+- **Modelo de risco** (regressão logística) com **AUC 0,725**, proposto para ordenar as ligações da recepção, nunca para negar atendimento.
+- **Conferência cruzada:** o Python recalcula os indicadores e o pipeline falha se não baterem com a API.
+- Limitações assumidas: dados sintéticos e associação não é causalidade.
 
-### 4. Ciência de dados — 2 min · relatório Python / PDF §6.2
+Gráficos e números em [analise/resultados/relatorio.md](https://github.com/clinica-consulta/clinica-backend/blob/main/analise/resultados/relatorio.md) e no PDF (§6).
 
-- Gráfico de antecedência: **7,4% → 24%** de faltas; gráfico de confirmação: **6,6% × 23,8%**. Qui-quadrado com p < 0,001.
-- Regressão logística: **AUC 0,725**. Uso ético: priorizar ligações, nunca negar atendimento.
-- **Conferência cruzada:** o Python recalcula o absenteísmo e precisa bater com a API, senão o pipeline falha.
-- Limitações: dados sintéticos; associação não é causa.
+## 5. Computação em nuvem
 
-### 5. Nuvem — 2 min
-
-- `/api/health`: `versao`, `commit`, `ambiente: render`, banco conectado.
-- **Site na AWS:** abrir o console da AWS Academy → EC2 → instância `gestao-consultas-site` (t3.small, Amazon Linux 2023), o **Elastic IP** `13.216.203.5` e o **grupo de segurança** (só HTTP público; SSH apenas pelo EC2 Instance Connect).
-- Mostrar o *User data* (`deploy/aws/user-data.sh`): instala Docker, monta a imagem a partir do GitHub e confere a `main` a cada 5 minutos → **o merge chega sozinho à AWS**. Rollback: `REF=v1.12.0` em `/etc/site.env`.
-- API no Render com `render.yaml` (infraestrutura como código), banco no MongoDB Atlas, variáveis só no painel (nenhum segredo no código).
-
-### 6. DevOps ao vivo: uma alteração passando pelo fluxo — 4 min
-
-1. Criar `feature/demo-apresentacao`, mudar um texto (por exemplo a interpretação de um indicador em `src/dados/indicadores.js`), commit e push.
-2. Abrir o PR para a `develop` → mostrar os jobs rodando: lint, segredos, testes, dados, imagem.
-3. Enquanto roda, mostrar uma execução **já concluída** na `main`: resumo com testes, cobertura, relatório de dados e o job
-   **Implantação no Render** com o JSON do health check provando o commit no ar.
-4. Mostrar a release `v1.16.0` e a imagem `:1.16.0` no GHCR: **versão identificável** em 4 lugares (package.json, tag, imagem, health).
-5. Contar o caso real: *"o smoke test da imagem achou um bug no setup que impedia a API de subir num banco novo"*.
-
-### 7. Falha, diagnóstico e recuperação — 2 min · docs/operacao.md
-
-1. Importar um arquivo com cabeçalho errado (`nome,cpf`) → erro 400 claro → lote **Falhou** com o motivo.
-2. Mostrar o log (Render → Logs ou `docker compose logs api`) com o mesmo `requestId` da resposta.
-3. `/api/metricas` como administrador: requisições 4xx, latência p95, últimos erros.
-4. Recuperação: **Rollback** no Render, `git revert` + pipeline, ou rodar a imagem anterior do GHCR. Monitoramento abre issue "Incidente".
-
-### 8. Bônus: sensores da clínica — 2 min
-
-- Simulador enviando; painel **Sensores da clínica** com conformidade.
-- Quando a "porta da geladeira abre", a temperatura passa de 8 °C → **aviso para a equipe** no sino de notificações.
-- Segurança: token do dispositivo, dados sintéticos, nenhum comando enviado a equipamento.
-
-### 9. Fechamento — 1 min · PDF §8
-
-Tabela **critérios de aceite planejado × obtido** (todos atendidos) e próximos passos (risco de falta na agenda, lembrete automático, MQTT).
-
-## Perguntas prováveis
-
-| Pergunta | Resposta curta |
+| Camada | Onde roda |
 |---|---|
-| Por que dados sintéticos? | Dados de saúde são sensíveis (LGPD); o guia recomenda sintético. Semente fixa deixa tudo reproduzível. |
-| Como garantem que o indicador está certo? | Testes unitários com valores calculados à mão e conferência independente em Python no pipeline. |
-| O que acontece se importar o mesmo arquivo duas vezes? | 409: o hash do arquivo já existe. Identificador repetido vem como `DUPLICADO_NO_BANCO`. |
-| Como sabem qual versão está no ar? | `/api/health` mostra versão e commit; o pipeline confere que é o commit do merge. |
-| Como voltam uma versão? | Rollback no Render em ~1 min; ou `git revert`; ou a imagem anterior do GHCR. |
-| Onde estão as senhas? | Só no painel do Render. O gitleaks verifica o histórico a cada push. |
-| Por que MongoDB e não SQL? | A plataforma já usava o Atlas; o volume é pequeno; uma conexão e um backup ([ADR 002](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/decisoes/002-armazenamento-mongodb.md)). |
-| O modelo pode discriminar paciente? | Ele só ordena quem a recepção liga primeiro; não bloqueia nem cobra ninguém. |
-| Por que o site está em HTTP? | Sem domínio próprio não há certificado HTTPS no IP da EC2; a API e o login trafegam em HTTPS no Render. Com domínio, bastaria um certificado (ACM + Load Balancer ou Caddy na própria EC2). |
-| Por que HTTP e não MQTT nos sensores? | O Render grátis dorme e perderia mensagens de um broker; o contrato é o mesmo, dá para pôr um gateway MQTT depois. |
+| **Site** | **AWS EC2** (AWS Academy, us-east-1, t3.small, Amazon Linux 2023) em container Docker, com **Elastic IP** `13.216.203.5` e grupo de segurança com HTTP público e SSH apenas pelo EC2 Instance Connect |
+| API | Render, configurado por [`render.yaml`](https://github.com/clinica-consulta/clinica-backend/blob/main/render.yaml) (infraestrutura como código) |
+| Banco | MongoDB Atlas |
+| Imagens | GitHub Container Registry |
+
+O script de inicialização da EC2 ([`user-data.sh`](https://github.com/clinica-consulta/clinica-frontend/blob/main/deploy/aws/user-data.sh))
+instala o Docker, monta o site a partir do GitHub e confere a `main` a cada 5 minutos: **o merge chega sozinho à AWS**.
+Nenhum segredo fica no código; as variáveis ficam no painel do provedor.
+
+## 6. DevOps e qualidade
+
+A cada push e pull request o pipeline da API executa:
+
+| Etapa | O que garante |
+|---|---|
+| Lint e dependências | ESLint e `npm audit` sem vulnerabilidades altas |
+| Detecção de segredos | gitleaks em todo o histórico |
+| Testes e cobertura | **103 testes**, cobertura de linhas de 92% |
+| Qualidade dos dados e análise | esquema dos CSV, limite de rejeição de 10% e conferência Python × API |
+| Imagem Docker e smoke test | a imagem sobe e o `/api/health` responde com versão e commit |
+| Publicação e implantação | imagem no GHCR (`:1.16.0`, `:sha`, `:latest`) e confirmação do commit no ar |
+| CodeQL | análise de segurança do código |
+
+- **Git Flow:** `feature/` → `develop` → `release/` → `main` + tag, com commits assinados.
+- **Versão identificável** em quatro lugares: `package.json`, tag `v1.16.0`, imagem `:1.16.0` e `/api/health`.
+- **Caso real:** o smoke test da imagem encontrou um erro no setup que impediria a API de subir num banco novo, corrigido antes da produção;
+  o CodeQL apontou um filtro que aceitava valores não textuais, também corrigido.
+- O site e a documentação têm pipelines próprios (lint, tipos, build, imagem e conferência do PDF).
+
+## 7. Observabilidade e recuperação
+
+- **Logs estruturados** em JSON com `requestId`, que também volta na resposta de erro.
+- **Health check** público com versão, commit e estado do banco; **métricas** em `/api/metricas` (requisições, erros, latência p50/p95/p99).
+- **Monitoramento** a cada 3 horas que abre uma issue "Incidente" se a produção cair e a fecha quando volta.
+- **Recuperação:** rollback no Render, `git revert` pelo pipeline, imagem anterior do GHCR ou `REF=<versão anterior>` na EC2.
+
+Procedimentos em [docs/operacao.md](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/operacao.md).
+
+## 8. Automação industrial (opcional)
+
+Sensores simulados da clínica (geladeira de vacinas, temperatura, umidade e ocupação) enviam leituras para `POST /api/telemetria`
+com token de dispositivo. Uma leitura fora da faixa (vacinas fora de 2–8 °C) gera aviso para a equipe, e o painel mostra a
+conformidade de cada sensor. Nenhum comando é enviado a equipamentos. Simulador em
+[`scripts/simulador-sensores.js`](https://github.com/clinica-consulta/clinica-backend/blob/main/scripts/simulador-sensores.js).
+
+## 9. Critérios de aceite
+
+Todos os critérios definidos no planejamento foram atendidos: importação válida gravada no banco, rejeição com motivo, filtros com
+indicadores no painel, execução pelo README com URL pública e health check, pipeline gerando versão identificável, log e recuperação
+documentados, conferência independente dos indicadores e alerta da geladeira. A comparação planejado × obtido, com evidências,
+está no PDF (§8), seguida da retrospectiva e dos próximos passos (§12).
+
+## Perguntas frequentes
+
+| Pergunta | Resposta |
+|---|---|
+| Por que dados sintéticos? | Dados de saúde são sensíveis (LGPD); a semente fixa deixa tudo reproduzível. |
+| Como se garante que o indicador está certo? | Testes com valores calculados à mão e conferência independente em Python no pipeline. |
+| E se o mesmo arquivo for importado duas vezes? | É recusado pelo hash do arquivo; identificador repetido é rejeitado como `DUPLICADO_NO_BANCO`. |
+| Como saber qual versão está no ar? | `/api/health` mostra versão e commit; o pipeline confere que é o commit do merge. |
+| Como voltar uma versão? | Rollback no Render, `git revert` ou imagem anterior; na EC2, `REF=<versão anterior>`. |
+| Onde estão as senhas? | Apenas nos painéis dos provedores; o gitleaks verifica o histórico a cada push. |
+| Por que o site na AWS está em HTTP? | Sem domínio próprio não há certificado para o IP da EC2; a API e o login trafegam em HTTPS. |
+| O modelo pode discriminar pacientes? | Ele só ordena as ligações da recepção; não bloqueia nem cobra ninguém. |
