@@ -37,7 +37,7 @@ subtitle: "Gestão de Consultas: monitoramento e análise das faltas em consulta
 10. Checklist de entrega
 11. Riscos, custos e limitações
 12. Retrospectiva e melhorias
-13. Roteiro da demonstração
+13. Onde está cada evidência
 
 ---
 
@@ -315,7 +315,7 @@ flowchart LR
 | Conferência Python × API dos indicadores | sim | idem |
 | Build da imagem e smoke test do `/api/health` | sim | job *Imagem Docker e smoke test* |
 | CodeQL (`security-extended`) | alerta de segurança | workflow *CodeQL* |
-| Proteção da `main` exigindo os checks verdes para o merge | sim, quando ativada | *Settings → Branches* (passo descrito no roteiro) |
+| Proteção da `main` exigindo os checks verdes para o merge | sim, quando ativada | *Settings → Branches* do repositório |
 
 Execuções: [CI/CD na main](https://github.com/clinica-consulta/clinica-backend/actions/workflows/ci.yml) · [Release v1.16.0](https://github.com/clinica-consulta/clinica-backend/actions/workflows/release.yml) · [todas](https://github.com/clinica-consulta/clinica-backend/actions).
 O pipeline já mostrou valor: o smoke test da imagem achou um **bug real no setup** (a API não subia em banco vazio), corrigido
@@ -513,7 +513,7 @@ Procedimento de diagnóstico passo a passo: [docs/operacao.md §5](https://githu
 | Sem credenciais, tokens ou dados sigilosos no repositório | ✅ gitleaks no pipeline; dados anonimizados |
 | Versão implantada identificável e instrução de recuperação | ✅ `/api/health` + `docs/operacao.md §6` |
 | Logs ou métricas permitem investigar uma falha | ✅ logs JSON com `requestId`, `/api/metricas` |
-| A equipe consegue demonstrar uma alteração passando pelo fluxo | ✅ roteiro §13, passo 6 |
+| A equipe consegue demonstrar uma alteração passando pelo fluxo | ✅ registrado no [PR #103](https://github.com/clinica-consulta/clinica-backend/pull/103) → release [v1.16.0](https://github.com/clinica-consulta/clinica-backend/releases/tag/v1.16.0) → commit confirmado no `/api/health` pelo pipeline (§4 e §5) |
 | Automação industrial segura e documentada (se adotada) | ✅ §7 |
 | Apresentação compara resultados com os critérios de aceite | ✅ §8 |
 
@@ -558,15 +558,22 @@ Render Starter (~US$ 7/mês) para não hibernar e Atlas M10 para backups contín
 
 ---
 
-## 13. Roteiro da demonstração
+## 13. Onde está cada evidência
 
-Roteiro completo, com falas e tempo de cada parte: [`docs/roteiro-apresentacao.md`](https://github.com/clinica-consulta/clinica-documentacao/blob/main/docs/roteiro-apresentacao.md).
+A apresentação completa do projeto, com o resumo de cada área e os links, está em
+[`docs/roteiro-apresentacao.md`](https://github.com/clinica-consulta/clinica-documentacao/blob/main/docs/roteiro-apresentacao.md).
 
-1. **Problema e valor** (este PDF, §2) — 2 min.
-2. **Dados:** abrir `data/sample/`, mostrar uma linha suja e uma inválida; importar pelo painel e mostrar o lote com as rejeições — 3 min.
-3. **Indicadores:** painel com filtros; explicar fórmula e interpretação; alerta da Psiquiatria — 3 min.
-4. **Análise:** gráficos de antecedência e confirmação; p-valor e AUC; conferência com a API — 2 min.
-5. **Nuvem:** `/api/health` com versão e commit; `render.yaml`; Atlas — 2 min.
-6. **DevOps ao vivo:** pequena alteração → PR → pipeline verde → merge → commit novo no `/api/health` — 4 min.
-7. **Falha e recuperação:** CSV com cabeçalho errado → log com `requestId` → métricas → como faria o rollback — 2 min.
-8. **Sensores (bônus):** simulador ligado, geladeira passa de 8 °C, aviso aparece para a equipe — 2 min.
+| Evidência | Onde está |
+|---|---|
+| Problema, valor e escopo | este PDF, §2 · [épico #95](https://github.com/clinica-consulta/clinica-backend/issues/95) e issues #96 a #102 |
+| Dados de entrada e rejeições | [`data/sample`](https://github.com/clinica-consulta/clinica-backend/tree/main/data/sample) · painel → *Lotes importados* |
+| Indicadores com filtros e alertas | site na AWS → administrador → **Indicadores e dados** (<http://13.216.203.5/administrador/indicadores>) |
+| Análise estatística e modelo | [`analise/resultados/relatorio.md`](https://github.com/clinica-consulta/clinica-backend/blob/main/analise/resultados/relatorio.md) · §6 |
+| Site na nuvem | AWS EC2 (<http://13.216.203.5>) · [`deploy/aws/user-data.sh`](https://github.com/clinica-consulta/clinica-frontend/blob/main/deploy/aws/user-data.sh) |
+| API em produção, versão e commit | <https://clinica-senai-api.onrender.com/api/health> · [`render.yaml`](https://github.com/clinica-consulta/clinica-backend/blob/main/render.yaml) |
+| Pipeline (código) | `.github/workflows` da [API](https://github.com/clinica-consulta/clinica-backend/tree/main/.github/workflows), do [site](https://github.com/clinica-consulta/clinica-frontend/tree/main/.github/workflows) e da [documentação](https://github.com/clinica-consulta/clinica-documentacao/tree/main/.github/workflows) |
+| Pipeline (execuções) | [Actions da API](https://github.com/clinica-consulta/clinica-backend/actions) · [Actions do site](https://github.com/clinica-consulta/clinica-frontend/actions) |
+| Versões e imagem | [release v1.16.0](https://github.com/clinica-consulta/clinica-backend/releases/tag/v1.16.0) · [release do site v1.12.1](https://github.com/clinica-consulta/clinica-frontend/releases/tag/v1.12.1) · [imagem no GHCR](https://github.com/clinica-consulta/clinica-backend/pkgs/container/clinica-backend) |
+| Logs, métricas e recuperação | [`docs/operacao.md`](https://github.com/clinica-consulta/clinica-backend/blob/main/docs/operacao.md) · `/api/metricas` · workflow *Monitoramento* |
+| Decisões técnicas | [`docs/decisoes`](https://github.com/clinica-consulta/clinica-backend/tree/main/docs/decisoes) |
+| Sensores (automação opcional) | §7 · [`scripts/simulador-sensores.js`](https://github.com/clinica-consulta/clinica-backend/blob/main/scripts/simulador-sensores.js) · painel → *Sensores da clínica* |
